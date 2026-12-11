@@ -1,5 +1,18 @@
-bin/
-obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
+
+# Rust build artifacts
+/target/
+
+# Environment files
+.env
+.env.*
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+

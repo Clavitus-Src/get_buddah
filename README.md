@@ -1,45 +1,87 @@
-# Get Buddah in your terminal
+# get_buddah
 
+A minimal command-line application written in Rust that fetches and displays random quotes.
 
-# Bc the API is currently or forever not availibel this project dosent work so please dont install it right know it will not work
+## Features
 
-<br><br>
+- Fetches random quotes from the Clavitus Buddha API.
+- Displays quotes with colored terminal output.
+- Shows custom ASCII art.
+- Checks internet connectivity before making an API request.
+- Supports automatic shell startup integration.
+- Supports removing the shell integration.
 
-```
-       _=_	A simple programm that gives you a nice qwote each time your open your terminal
-     q(-_-)p
-     '_) (_`
-     /__/  \
-   _(<_   / )_
-  (__\_\_|_/__)
+## Requirements
 
-```
+- Linux
+- Rust and Cargo (for building from source)
+- `ping` (for connectivity checks)
+- Bash, Zsh or Fish
+- Internet connection
 
----
-# Installation
+## Installation
 
-
-1.  clone repo
-  ```bash
-  git clone https://github.com/Nevio-Source/get_buddah.git
-  cd get_buddah
-  ./install.sh
-  ```
-
- 2.  enjoy buddah in your terminal
-
----
-# Uninstall
+Clone the repository:
 
 ```bash
-./uninstall.sh
+git clone https://github.com/Clavitus-Src/get_buddah.git
+cd get_buddah
 ```
----
 
-#  Screen-Shots
+Build the application:
 
-![screenshot_terminal.png](assets/screenshot_terminal.png)
+```bash
+cargo build --release
+```
 
+The compiled binary will be available at:
 
+```text
+target/release/get_buddah
+```
 
+Make sure the binary is available in your `$PATH` before enabling automatic shell integration.
+
+## Usage
+
+Run the application:
+
+```bash
+get_buddah
+```
+
+On first launch, the application asks whether it should add itself to your shell configuration.
+
+If accepted, `get_buddah` is automatically executed whenever a new interactive shell session starts.
+
+### Remove shell integration
+
+To remove the automatic startup entry:
+
+```bash
+get_buddah -u
+```
+
+The application asks for confirmation before removing its configuration block.
+
+## Supported shells
+
+| Shell | Configuration file |
+|---|---|
+| Bash | `~/.bashrc` |
+| Zsh | `~/.zshrc` |
+| Fish | `~/.config/fish/config.fish` |
+
+## Connectivity check
+
+Before fetching a quote, the application performs a single ICMP ping to `1.1.1.1`.
+
+If the ping fails, the application skips the API request.
+
+Note that networks blocking ICMP traffic may cause the connectivity check to fail even when HTTP connectivity is available.
+
+## License
+
+Licensed under the GNU General Public License v3.0 only.
+See [LICENSE](LICENSE) for licensing information.
 
