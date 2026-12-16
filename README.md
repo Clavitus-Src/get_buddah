@@ -1,4 +1,4 @@
-# get_buddah
+# get_buddha
 
 A minimal command-line application written in Rust that fetches and displays random quotes.
 
@@ -24,8 +24,8 @@ A minimal command-line application written in Rust that fetches and displays ran
 Clone the repository:
 
 ```bash
-git clone https://github.com/Clavitus-Src/get_buddah.git
-cd get_buddah
+git clone https://github.com/Clavitus-Src/get_buddha.git
+cd get_buddha
 ```
 
 Build the application:
@@ -37,7 +37,7 @@ cargo build --release
 The compiled binary will be available at:
 
 ```text
-target/release/get_buddah
+target/release/get_buddha
 ```
 
 Make sure the binary is available in your `$PATH` before enabling automatic shell integration.
@@ -47,19 +47,19 @@ Make sure the binary is available in your `$PATH` before enabling automatic shel
 Run the application:
 
 ```bash
-get_buddah
+get_buddha
 ```
 
 On first launch, the application asks whether it should add itself to your shell configuration.
 
-If accepted, `get_buddah` is automatically executed whenever a new interactive shell session starts.
+If accepted, `get_buddha` is automatically executed whenever a new interactive shell session starts.
 
 ### Remove shell integration
 
 To remove the automatic startup entry:
 
 ```bash
-get_buddah -u
+get_buddha -u
 ```
 
 The application asks for confirmation before removing its configuration block.

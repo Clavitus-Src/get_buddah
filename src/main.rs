@@ -9,8 +9,8 @@ use std::{
 
 const URL: &str = "https://buddah.clavitus.ch/quotes/random";
 
-const START_MARKER: &str = "# >>> get_buddah >>>";
-const END_MARKER: &str = "# <<< get_buddah <<<";
+const START_MARKER: &str = "# >>> get_buddha >>>";
+const END_MARKER: &str = "# <<< get_buddha <<<";
 
 const BUDDAH: &str = r#"
                    _
@@ -81,12 +81,12 @@ fn install(config_path: &Path) -> Result<(), Box<dyn Error>> {
 
     writeln!(
         file,
-        "\n{}\nget_buddah\n{}",
+        "\n{}\nget_buddha\n{}",
         START_MARKER,
         END_MARKER
     )?;
 
-    println!("get_buddah successfully installed!");
+    println!("get_buddha successfully installed!");
 
     Ok(())
 }
@@ -119,7 +119,7 @@ fn uninstall(config_path: &Path) -> Result<(), Box<dyn Error>> {
 
     fs::write(config_path, result)?;
 
-    println!("get_buddah successfully removed!");
+    println!("get_buddha successfully removed!");
 
     Ok(())
 }
@@ -128,7 +128,7 @@ fn setup() -> Result<bool, Box<dyn Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
 
     if args.len() > 1 || (args.len() == 1 && args[0] != "-u") {
-        return Err("Usage: get_buddah [-u]".into());
+        return Err("Usage: get_buddha [-u]".into());
     }
 
     let uninstall_mode = args.len() == 1 && args[0] == "-u";
@@ -146,7 +146,7 @@ fn setup() -> Result<bool, Box<dyn Error>> {
 
     if has_start != has_end {
         return Err(
-            "Incomplete get_buddah installation markers in shell config".into()
+            "Incomplete get_buddha installation markers in shell config".into()
         );
     }
 
@@ -154,12 +154,12 @@ fn setup() -> Result<bool, Box<dyn Error>> {
 
     if uninstall_mode {
         if !installed {
-            println!("get_buddah is not installed.");
+            println!("get_buddha is not installed.");
             return Ok(false);
         }
 
         if ask_yes_no(&format!(
-            "Should get_buddah be removed from {}?",
+            "Should get_buddha be removed from {}?",
             config_path.display()
         ))? {
             uninstall(&config_path)?;
@@ -170,7 +170,7 @@ fn setup() -> Result<bool, Box<dyn Error>> {
 
     if !installed {
         if ask_yes_no(&format!(
-            "Should get_buddah be installed in {}?",
+            "Should get_buddha be installed in {}?",
             config_path.display()
         ))? {
             install(&config_path)?;
